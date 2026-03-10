@@ -1,0 +1,306 @@
+@import "tailwindcss";
+@import "./dashboard/dashboard.css";
+
+@theme {
+  --font-sans:
+    "Manrope", "Space Grotesk", "DM Sans", "General Sans", sans-serif;
+  --color-primary: #1f8a70;
+  --color-primary-strong: #16624e;
+  --color-leaf: #8cd867;
+  --color-forest: #0f3d2e;
+  --color-mist: #ecf7f0;
+  --color-foam: #edfff7;
+  --color-ink: #111827;
+  --color-muted: #5b616e;
+  --color-surface: #f6fbf8;
+  --color-elevated: rgba(255, 255, 255, 0.92);
+  --color-outline: #d9e4dd;
+  --shadow-soft: 0 20px 50px rgba(31, 138, 112, 0.08);
+  --shadow-glow: 0 25px 65px rgba(15, 61, 46, 0.18);
+}
+
+:root {
+  color-scheme: light;
+  --surface: var(--color-surface);
+  --surface-elevated: var(--color-elevated);
+  --border-subtle: var(--color-outline);
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(140, 216, 103, 0.18),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 0%,
+      rgba(31, 138, 112, 0.15),
+      transparent 55%
+    ),
+    var(--color-surface);
+  color: var(--color-ink);
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply antialiased;
+}
+
+.hero-splash {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(237, 255, 247, 0.95),
+      rgba(246, 251, 248, 0.9)
+    ),
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(140, 216, 103, 0.24),
+      transparent 45%
+    ),
+    radial-gradient(circle at 90% 0%, rgba(31, 138, 112, 0.2), transparent 55%),
+    var(--color-surface);
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(140, 216, 103, 0.25),
+      transparent 45%
+    ),
+    radial-gradient(circle at 80% 0%, rgba(31, 138, 112, 0.2), transparent 55%),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(65, 124, 148, 0.18),
+      transparent 60%
+    );
+}
+
+.organic-blob {
+  border-radius: 50% 50% 60% 40% / 40% 60% 50% 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(140, 216, 103, 0.35),
+    transparent 60%
+  );
+  filter: blur(8px);
+  opacity: 0.6;
+  animation: blob-drift 14s ease-in-out infinite alternate;
+}
+
+.leaf-orbit {
+  position: absolute;
+  inset: auto 10% -160px auto;
+  width: 320px;
+  height: 320px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 255, 255, 0.5);
+  animation: orbit-sway 10s ease-in-out infinite;
+}
+
+.leaf-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 20% auto auto 50%;
+  width: 60px;
+  height: 60px;
+  border-radius: 30% 70% 60% 40% / 40% 60% 70% 30%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(237, 255, 247, 0.4)
+  );
+  animation: leaf-pulse 6s ease-in-out infinite;
+}
+
+.gradient-border {
+  background: linear-gradient(
+    135deg,
+    rgba(31, 138, 112, 0.4),
+    rgba(140, 216, 103, 0.2)
+  );
+}
+
+.glass-card {
+  backdrop-filter: blur(22px);
+  background: var(--color-elevated);
+  box-shadow: var(--shadow-glow);
+}
+
+.glass-panel {
+  backdrop-filter: blur(18px);
+  background: var(--color-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-soft);
+}
+
+.app-store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 138, 112, 0.2);
+  padding: 0.6rem 1.5rem;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--color-ink);
+  font-weight: 600;
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+}
+
+.app-store-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.app-store-badge__icon {
+  display: inline-flex;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: rgba(31, 138, 112, 0.08);
+  color: var(--color-primary);
+}
+
+.app-store-badge__caption {
+  display: block;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--color-muted);
+}
+
+.app-store-badge__label {
+  display: block;
+  font-size: 0.95rem;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.8s ease forwards;
+}
+
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes blob-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(10px, -20px, 0) scale(1.1);
+  }
+}
+
+@keyframes orbit-sway {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  100% {
+    transform: rotate(360deg) scale(1.02);
+  }
+}
+
+@keyframes leaf-pulse {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.9) rotate(0deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.1) rotate(6deg);
+  }
+  100% {
+    opacity: 0.4;
+    transform: scale(0.9) rotate(0deg);
+  }
+}
+
+.brand-glyph {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.brand-glyph::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.brand-glyph::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto auto -30%;
+  width: 70%;
+  height: 160%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.55),
+    transparent 70%
+  );
+  transform: rotate(25deg);
+  animation: logo-sheen 6s linear infinite;
+  pointer-events: none;
+}
+
+.brand-glyph__orb {
+  animation: orb-pulse 4s ease-in-out infinite;
+}
+
+@keyframes logo-sheen {
+  0% {
+    transform: translateX(-120%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(180%) rotate(25deg);
+  }
+}
+
+@keyframes orb-pulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+}
